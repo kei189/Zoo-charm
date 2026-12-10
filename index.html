@@ -4,26 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zoo Charm | Comunidad</title>
 <style>
-:root{--g:#28665b;--ink:#203a36;--bg:#fbfaf5;--line:#e3e9e3;--muted:#71827c}
+:root{--g:#d96b1b;--ink:#4a2b1b;--bg:#fffaf5;--line:#f0dfd1;--muted:#8a7161}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui}
-header{background:linear-gradient(135deg,#173f39,#347568);color:white;padding:25px 16px}
+header{background:linear-gradient(135deg,#9f4314,#ed8a32);color:white;padding:25px 16px}
 .wrap{max-width:900px;margin:auto;padding:0 15px}.brand{font-size:26px;font-weight:750}
-header p{margin:4px 0;color:#e0eee8}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+header p{margin:4px 0;color:#fff0e2}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 button{border:0;border-radius:11px;padding:10px 13px;background:var(--g);color:white;font-weight:650;cursor:pointer}
 button:disabled{opacity:.55;cursor:not-allowed}nav button{background:#ffffff25}nav button.active{background:white;color:var(--g)}
 main{padding:22px 0}.panel{display:none}.panel.active{display:block}
 .card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:15px}
 h2{margin:0 0 8px;font-size:21px}.muted,small{color:var(--muted);font-size:13px}
 label{display:block;font-weight:650;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #d7e0d9;border-radius:10px;font:inherit;background:white;color:var(--ink)}
-.notice{background:#fff5dc;color:#75531c;padding:12px;border-radius:11px;font-size:13px;margin-top:12px}
+input,select{width:100%;padding:12px;border:1px solid #ead7c7;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.notice{background:#fff0d9;color:#805018;padding:12px;border-radius:11px;font-size:13px;margin-top:12px}
 .member{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
-.avatar{width:52px;height:52px;object-fit:cover;border-radius:14px;background:#eaf4ef;display:grid;place-items:center}
+.avatar{width:52px;height:52px;object-fit:cover;border-radius:14px;background:#fff0e2;display:grid;place-items:center}
 .info{flex:1;min-width:0}.info strong{display:block}.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions button{font-size:12px;padding:8px}.danger{background:#a84444}.secondary{background:#edf3ef;color:var(--g)}
-.pill{display:inline-block;border-radius:20px;background:#edf3ef;color:var(--g);padding:3px 9px;font-size:12px}
+.actions button{font-size:12px;padding:8px}.danger{background:#a84444}.secondary{background:#fff0e2;color:var(--g)}
+.pill{display:inline-block;border-radius:20px;background:#fff0e2;color:var(--g);padding:3px 9px;font-size:12px}
 .empty{text-align:center;color:var(--muted);padding:18px}.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{background:#eaf4ef;border-radius:12px;padding:12px;flex:1;min-width:120px}.stat b{font-size:25px;color:var(--g);display:block}
+.stat{background:#fff0e2;border-radius:12px;padding:12px;flex:1;min-width:120px}.stat b{font-size:25px;color:var(--g);display:block}
 footer{text-align:center;color:var(--muted);padding:15px;font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
 .hidden{display:none!important}.status{font-size:13px;margin-top:10px;color:var(--g);overflow-wrap:anywhere}
@@ -36,33 +36,34 @@ footer{text-align:center;color:var(--muted);padding:15px;font-size:12px}
 <main class="wrap">
 <section id="inicio" class="panel active"><div class="card"><span class="pill">Bienvenidos</span><h2 style="margin-top:10px">¡Bienvenido a Zoo Charm!</h2>
 <p>Un equipo unido por el cuidado, la creatividad y la vida del zoológico. Solicita tu ingreso, elige tu puesto y espera la aprobación de administración.</p>
-<div class="stats"><div class="stat">🐾<br><b>Tu puesto</b><small>Elige un trabajo de la lista.</small></div><div class="stat">🏅<br><b>Puntos</b><small>Administración registra tus puntos.</small></div><div class="stat">🖼️<br><b>Tu perfil</b><small>Administración asigna tu foto.</small></div></div></div></section>
+<div class="stats"><div class="stat">🐾<br><b>Tu puesto</b><small>Elige un trabajo de la lista.</small></div></div></div></section>
 <section id="solicitud" class="panel"><div class="card"><h2>Solicitar ingreso</h2><p class="muted">Tu solicitud quedará pendiente hasta que administración la revise.</p>
 <form id="applicationForm"><label>Nombre o apodo</label><input id="name" required maxlength="40" placeholder="Tu nombre en Zoo Charm"><label>Trabajo</label><select id="job"></select><label>Animal (opcional)</label><input id="animal" maxlength="35" placeholder="Ej. Delfín"><button style="margin-top:16px">Enviar solicitud</button></form><div id="appStatus" class="status"></div></div></section>
 <section id="miembros" class="panel"><div class="card"><h2>Miembros</h2><p class="muted">Integrantes aprobados</p><div id="members" class="empty">Cargando miembros...</div></div></section>
 <section id="admin" class="panel">
 <div class="card"><h2>Panel de administración</h2><p class="muted">Inicia sesión con tu cuenta para gestionar Zoo Charm.</p>
 <div id="authBox"><label>Correo electrónico</label><input id="email" type="email" autocomplete="username" placeholder="correo@ejemplo.com"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña">
-<div class="row" style="margin-top:14px"><button id="loginBtn" type="button">Iniciar sesión</button><button id="registerBtn" type="button" class="secondary">Crear cuenta de miembro</button></div>
-<p class="muted">Si todavía no tienes cuenta, puedes crear una. Tu rol inicial será miembro; solo la propietaria puede nombrar administradores.</p></div>
+<div class="row" style="margin-top:14px"><button id="loginBtn" type="button">Iniciar sesión</button></div>
+<p class="muted">Acceso reservado para la propietaria y los administradores.</p></div>
 <div id="sessionBox" class="hidden"><p id="sessionText"></p><button id="logoutBtn" class="secondary" type="button">Cerrar sesión</button></div><div id="authStatus" class="status"></div>
 <div id="noPermission" class="notice hidden">Tu cuenta está registrada como miembro. Puedes consultar el listado público, pero no tienes permisos de administración.</div></div>
 <div id="staffArea" class="hidden">
-<div class="card"><h2>Resumen</h2><div class="stats"><div class="stat">Solicitudes<b id="pendingN">0</b></div><div class="stat">Miembros<b id="memberN">0</b></div><div class="stat">Puntos<b id="pointsN">0</b></div></div></div>
+<div class="card"><h2>Resumen</h2><div class="stats"><div class="stat">Solicitudes<b id="pendingN">0</b></div><div class="stat">Miembros<b id="memberN">0</b></div></div></div>
 <div class="card"><h2>Solicitudes pendientes</h2><div id="pending" class="empty">Cargando...</div></div>
-<div class="card"><h2>Gestionar miembros</h2><div id="manage" class="empty">Cargando...</div>
+<div class="card"><h2>Gestionar miembros</h2><p class="muted">La administración puede asignar o cambiar la foto de cada integrante.</p><div id="manage" class="empty">Cargando...</div>
 <h2 style="margin-top:18px">Agregar miembro manualmente</h2><form id="addMemberForm"><label>Nombre o apodo</label><input id="newName" required maxlength="40"><label>Trabajo</label><select id="newJob"></select><label>Animal (opcional)</label><input id="newAnimal" maxlength="35"><button style="margin-top:12px">Agregar miembro</button></form></div>
 <div id="rolesCard" class="card hidden"><h2>Roles y permisos</h2><p class="muted">Solo la propietaria puede nombrar o quitar administradores. Las cuentas aparecen aquí después de iniciar sesión al menos una vez.</p><div id="rolesList" class="empty">Cargando cuentas...</div></div>
 </div></section>
 </main><footer>Zoo Charm · Comunidad</footer>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import {getFirestore,collection,addDoc,doc,setDoc,getDoc,onSnapshot,query,where,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
 
 const firebaseConfig={apiKey:"AIzaSyDLRbnOPcXAiYzabnQZLjjsDEe3umfiV_E",authDomain:"zoo-charm.firebaseapp.com",projectId:"zoo-charm",storageBucket:"zoo-charm.firebasestorage.app",messagingSenderId:"178382296011",appId:"1:178382296011:web:fa50200c01fccef8ea1c4e"};
 const OWNER_UID="40uSM6DzGjWAj84qgkoaylIsKK42";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
 const depts={"Cuidado Animal":["Cuidador de animales","Entrenador de animales","Nutricionista animal","Especialista en enriquecimiento ambiental"],"Veterinaria":["Veterinario","Auxiliar veterinario"],"Seguridad":["Guardia de seguridad"],"Conservación e Investigación":["Biólogo","Zoólogo","Fotógrafo","Diseñador gráfico"],"Educación y Turismo":["Guía turístico","Educador ambiental"],"Hábitats, mantenimiento y limpieza":["Jardinero","Técnico de acuarios","Técnico de mantenimiento","Encargado de limpieza"],"Atención al cliente":["Taquillero"],"Alimentación y servicios":["Cocinero"]};
 function fillJobs(el){Object.entries(depts).forEach(([d,items])=>items.forEach(j=>{const o=document.createElement("option");o.value=j;o.textContent=j+" — "+d;el.append(o)}))}
 fillJobs(document.getElementById("job"));fillJobs(document.getElementById("newJob"));
@@ -71,18 +72,19 @@ let currentUser=null,currentRole=null,unsubs=[],publicMembersUnsub=null,membersC
 function clearListeners(){unsubs.forEach(fn=>fn());unsubs=[]}
 function setStatus(id,msg){$(id).textContent=msg}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
-function renderMembers(){const box=$("members");box.innerHTML=membersCache.length?membersCache.map(m=>`<div class="member"><div class="avatar">🐾</div><div class="info"><strong>${esc(m.name)}</strong><small>${esc(m.job)}${m.animal?" · "+esc(m.animal):""}</small><span class="pill">${Number(m.points)||0} puntos</span></div></div>`).join(""):'<div class="empty">Todavía no hay miembros aprobados.</div>'}
+function avatar(m){return m.photoURL?`<img class="avatar" src="${esc(m.photoURL)}" alt="Foto de ${esc(m.name)}">`:`<div class="avatar">🐾</div>`}
+function renderMembers(){const box=$("members");box.innerHTML=membersCache.length?membersCache.map(m=>`<div class="member">${avatar(m)}<div class="info"><strong>${esc(m.name)}</strong><small>${esc(m.job)}${m.animal?" · "+esc(m.animal):""}</small></div></div>`).join(""):'<div class="empty">Todavía no hay miembros aprobados.</div>'}
 function renderStaff(){
-$("pendingN").textContent=requestsCache.length;$("memberN").textContent=membersCache.length;$("pointsN").textContent=membersCache.reduce((a,m)=>a+(Number(m.points)||0),0);
+$("pendingN").textContent=requestsCache.length;$("memberN").textContent=membersCache.length;
 $("pending").innerHTML=requestsCache.length?requestsCache.map(r=>`<div class="member"><div class="avatar">🐾</div><div class="info"><strong>${esc(r.name)}</strong><small>${esc(r.job)}${r.animal?" · "+esc(r.animal):""}</small><span class="pill">Pendiente</span></div><div class="actions"><button data-approve="${r.id}">Aprobar</button><button class="danger" data-reject="${r.id}">Rechazar</button></div></div>`).join(""):'<div class="empty">No hay solicitudes pendientes.</div>';
-$("manage").innerHTML=membersCache.length?membersCache.map(m=>`<div class="member"><div class="avatar">🐾</div><div class="info"><strong>${esc(m.name)}</strong><small>${esc(m.job)}${m.animal?" · "+esc(m.animal):""}</small><span class="pill">${Number(m.points)||0} puntos</span></div><div class="actions"><button class="secondary" data-points="${m.id}">Puntos</button><button class="danger" data-remove="${m.id}">Eliminar</button></div></div>`).join(""):'<div class="empty">Todavía no hay miembros.</div>';
+$("manage").innerHTML=membersCache.length?membersCache.map(m=>`<div class="member">${avatar(m)}<div class="info"><strong>${esc(m.name)}</strong><small>${esc(m.job)}${m.animal?" · "+esc(m.animal):""}</small></div><div class="actions"><input class="hidden" type="file" accept="image/*" id="photo-${esc(m.id)}" data-photo-input="${esc(m.id)}"><button class="secondary" data-photo="${esc(m.id)}">Cambiar foto</button><button class="danger" data-remove="${esc(m.id)}">Eliminar</button></div></div>`).join(""):'<div class="empty">Todavía no hay miembros.</div>';
 }
 $("pending").addEventListener("click",async e=>{const a=e.target.closest("[data-approve]"),r=e.target.closest("[data-reject]");try{if(a){const x=requestsCache.find(v=>v.id===a.dataset.approve);if(!x)return;await addDoc(collection(db,"members"),{name:x.name,job:x.job,...(x.animal?{animal:x.animal}:{}),points:0});await deleteDoc(doc(db,"applications",x.id));}if(r){if(confirm("¿Rechazar esta solicitud?"))await deleteDoc(doc(db,"applications",r.dataset.reject));}}catch(err){alert("No se pudo completar la acción: "+err.message)}});
-$("manage").addEventListener("click",async e=>{const p=e.target.closest("[data-points]"),d=e.target.closest("[data-remove]");try{if(p){const m=membersCache.find(v=>v.id===p.dataset.points);const val=prompt("Nuevo total de puntos para "+m.name,Number(m.points)||0);if(val!==null){const n=Number(val);if(!Number.isInteger(n)||n<0||n>1000000){alert("Escribe un número entero entre 0 y 1.000.000.");return}await updateDoc(doc(db,"members",m.id),{points:n})}}if(d&&confirm("¿Eliminar a este miembro?"))await deleteDoc(doc(db,"members",d.dataset.remove));}catch(err){alert("No se pudo completar la acción: "+err.message)}});
+$("manage").addEventListener("click",async e=>{const photo=e.target.closest("[data-photo]"),d=e.target.closest("[data-remove]");if(photo){$("photo-"+photo.dataset.photo).click();return}try{if(d&&confirm("¿Eliminar a este miembro?"))await deleteDoc(doc(db,"members",d.dataset.remove));}catch(err){alert("No se pudo completar la acción: "+err.message)}});
+$("manage").addEventListener("change",async e=>{const input=e.target.closest("[data-photo-input]");if(!input||!input.files?.length)return;const file=input.files[0],memberId=input.dataset.photoInput;if(!file.type.startsWith("image/")){alert("Selecciona un archivo de imagen.");input.value="";return}if(file.size>3*1024*1024){alert("La foto debe pesar máximo 3 MB.");input.value="";return}try{const imageRef=ref(storage,`profilePhotos/${memberId}`);await uploadBytes(imageRef,file,{contentType:file.type});const photoURL=await getDownloadURL(imageRef);await updateDoc(doc(db,"members",memberId),{photoURL});alert("Foto de perfil actualizada.");}catch(err){alert("No se pudo subir la foto. Revisa que Firebase Storage esté activado y sus reglas estén publicadas. Detalle: "+err.message)}finally{input.value=""}});
 $("applicationForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("name").value.trim(),job=$("job").value,animal=$("animal").value.trim();if(!name)return;try{await addDoc(collection(db,"applications"),{name,job,...(animal?{animal}:{}),date:new Date().toISOString(),status:"pendiente"});e.target.reset();setStatus("appStatus","¡Solicitud enviada! Quedó pendiente de revisión.");}catch(err){setStatus("appStatus","No se pudo enviar: "+err.message)}});
 $("addMemberForm").addEventListener("submit",async e=>{e.preventDefault();try{const name=$("newName").value.trim(),job=$("newJob").value,animal=$("newAnimal").value.trim();await addDoc(collection(db,"members"),{name,job,...(animal?{animal}:{}),points:0});e.target.reset();}catch(err){alert("No se pudo agregar: "+err.message)}});
 $("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);setStatus("authStatus","Sesión iniciada.");}catch(e){setStatus("authStatus","No se pudo iniciar sesión. Revisa el correo y la contraseña.")}};
-$("registerBtn").onclick=async()=>{try{const cred=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await setDoc(doc(db,"users",cred.user.uid),{role:"member",email:cred.user.email});setStatus("authStatus","Cuenta creada. Tu rol inicial es miembro.");}catch(e){setStatus("authStatus","No se pudo crear la cuenta: "+e.message)}};
 $("logoutBtn").onclick=()=>signOut(auth);
 $("rolesList").addEventListener("click",async e=>{const b=e.target.closest("[data-role-uid]");if(!b||currentRole!=="owner")return;const uid=b.dataset.roleUid,role=b.dataset.role;try{await updateDoc(doc(db,"users",uid),{role});}catch(err){alert("No se pudo cambiar el rol: "+err.message)}});
 function renderRoles(){if(currentRole!=="owner")return;$("rolesList").innerHTML=usersCache.length?usersCache.map(u=>`<div class="member"><div class="info"><strong>${esc(u.email||"Cuenta sin correo")}</strong><small>UID: ${esc(u.id)}</small><span class="pill">${u.role==="admin"?"Administrador":u.role==="owner"?"Propietaria":"Miembro"}</span></div>${u.id!==OWNER_UID?`<div class="actions">${u.role==="admin"?`<button class="secondary" data-role-uid="${u.id}" data-role="member">Quitar admin</button>`:`<button data-role-uid="${u.id}" data-role="admin">Hacer admin</button>`}</div>`:""}</div>`).join(""):'<div class="empty">Aún no hay otras cuentas registradas.</div>'}
