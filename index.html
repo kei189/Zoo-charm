@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--muted);padding:15px;font-size:12px}
 <div id="authBox"><label>Correo electrónico</label><input id="email" type="email" autocomplete="username" placeholder="correo@ejemplo.com"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña">
 <div class="row" style="margin-top:14px"><button id="loginBtn" type="button">Iniciar sesión</button></div>
 <p class="muted">Acceso reservado para la propietaria y los administradores.</p></div>
-<div id="sessionBox" class="hidden"><p id="sessionText"></p><button id="logoutBtn" class="secondary" type="button">Cerrar sesión</button></div><div id="authStatus" class="status"></div>
+<div id="sessionBox" class="hidden"><p id="sessionText">Sesión iniciada.</p><button id="logoutBtn" class="secondary" type="button">Cerrar sesión</button></div><div id="authStatus" class="status"></div>
 <div id="noPermission" class="notice hidden">Tu cuenta está registrada como miembro. Puedes consultar el listado público, pero no tienes permisos de administración.</div></div>
 <div id="staffArea" class="hidden">
 <div class="card"><h2>Resumen</h2><div class="stats"><div class="stat">Solicitudes<b id="pendingN">0</b></div><div class="stat">Miembros<b id="memberN">0</b></div><div class="stat">Puntos acumulados<b id="pointsN">0</b></div></div></div>
@@ -87,13 +87,13 @@ $("addMemberForm").addEventListener("submit",async e=>{e.preventDefault();try{co
 $("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);setStatus("authStatus","Sesión iniciada.");}catch(e){setStatus("authStatus","No se pudo iniciar sesión. Revisa el correo y la contraseña.")}};
 $("logoutBtn").onclick=()=>signOut(auth);
 $("rolesList").addEventListener("click",async e=>{const b=e.target.closest("[data-role-uid]");if(!b||currentRole!=="owner")return;const uid=b.dataset.roleUid,role=b.dataset.role;try{await updateDoc(doc(db,"users",uid),{role});}catch(err){alert("No se pudo cambiar el rol: "+err.message)}});
-function renderRoles(){if(currentRole!=="owner")return;$("rolesList").innerHTML=usersCache.length?usersCache.map(u=>`<div class="member"><div class="info"><strong>${esc(u.email||"Cuenta sin correo")}</strong><small>UID: ${esc(u.id)}</small><span class="pill">${u.role==="admin"?"Administrador":u.role==="owner"?"Propietaria":"Miembro"}</span></div>${u.id!==OWNER_UID?`<div class="actions">${u.role==="admin"?`<button class="secondary" data-role-uid="${u.id}" data-role="member">Quitar admin</button>`:`<button data-role-uid="${u.id}" data-role="admin">Hacer admin</button>`}</div>`:""}</div>`).join(""):'<div class="empty">Aún no hay otras cuentas registradas.</div>'}
+function renderRoles(){if(currentRole!=="owner")return;$("rolesList").innerHTML=usersCache.length?usersCache.map(u=>`<div class="member"><div class="info"><strong>${u.id===OWNER_UID?"Propietaria":"Cuenta de administración"}</strong><span class="pill">${u.role==="admin"?"Administrador":u.role==="owner"?"Propietaria":"Miembro"}</span></div>${u.id!==OWNER_UID?`<div class="actions">${u.role==="admin"?`<button class="secondary" data-role-uid="${u.id}" data-role="member">Quitar admin</button>`:`<button data-role-uid="${u.id}" data-role="admin">Hacer admin</button>`}</div>`:""}</div>`).join(""):'<div class="empty">Aún no hay otras cuentas registradas.</div>'}
 function startPublicMembers(){unsubs.push(onSnapshot(collection(db,"members"),snap=>{membersCache=snap.docs.map(d=>({id:d.id,...d.data()}));renderMembers();if(currentRole==="admin"||currentRole==="owner")renderStaff();},err=>{$("members").textContent="No se pudo cargar el listado: "+err.message}))}
 publicMembersUnsub=onSnapshot(collection(db,"members"),snap=>{membersCache=snap.docs.map(d=>({id:d.id,...d.data()}));renderMembers();if(currentRole==="admin"||currentRole==="owner")renderStaff();},err=>{$("members").textContent="No se pudo cargar el listado: "+err.message});
 onAuthStateChanged(auth,async user=>{
 clearListeners();currentUser=user;currentRole=null;$("staffArea").classList.add("hidden");$("noPermission").classList.add("hidden");$("rolesCard").classList.add("hidden");
 if(!user){$("authBox").classList.remove("hidden");$("sessionBox").classList.add("hidden");return}
-$("authBox").classList.add("hidden");$("sessionBox").classList.remove("hidden");$("sessionText").textContent="Sesión: "+(user.email||"Cuenta autenticada");
+$("authBox").classList.add("hidden");$("sessionBox").classList.remove("hidden");$("sessionText").textContent="Sesión iniciada correctamente.";
 try{
 const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
 if(user.uid===OWNER_UID){await setDoc(ref,{role:"owner",email:user.email||""},{merge:true});currentRole="owner";}
